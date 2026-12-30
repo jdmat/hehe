@@ -1,3 +1,4 @@
+
 <?php
 session_start();
 require_once 'config.php';
@@ -85,9 +86,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ];
 
                 if (!in_array($role, $allowedRoles, true)) {
-                    $error = 'Invalid account role: ' .
-                        htmlspecialchars($role ?: 'empty', ENT_QUOTES, 'UTF-8') .
-                        '. Please check your registered account role.';
+                    $error = 'Invalid account role. Please contact the administrator.';
                 } else {
                     session_regenerate_id(true);
 
@@ -267,23 +266,6 @@ input:focus {
     margin-bottom: 17px;
 }
 
-.register-link {
-    text-align: center;
-    margin-top: 22px;
-    font-size: 13px;
-    color: #777777;
-}
-
-.register-link a {
-    color: #4C0808;
-    font-weight: bold;
-    text-decoration: none;
-}
-
-.register-link a:hover {
-    text-decoration: underline;
-}
-
 .footer {
     text-align: center;
     color: #E8D5A5;
@@ -311,31 +293,23 @@ input:focus {
     <div class="login-card">
 
         <div class="header">
-            <div class="logo">
-                BCC
-            </div>
+            <div class="logo">BCC</div>
 
             <h1>Welcome Back!</h1>
 
-            <p>
-                Subject Checklist and Grade Monitor
-            </p>
-
-            <p>
-                Binangonan Catholic College
-            </p>
+            <p>Subject Checklist and Grade Monitor</p>
+            <p>Binangonan Catholic College</p>
         </div>
 
         <?php if (isset($_GET['registered'])): ?>
             <div class="success">
-                Account created successfully!
-                You can now log in.
+                Account created successfully! You can now log in.
             </div>
         <?php endif; ?>
 
         <?php if ($error): ?>
             <div class="error">
-                <?= $error ?>
+                <?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?>
             </div>
         <?php endif; ?>
 
@@ -358,9 +332,7 @@ input:focus {
             </div>
 
             <div class="form-group">
-                <label for="password">
-                    Password
-                </label>
+                <label for="password">Password</label>
 
                 <div class="password-wrapper">
                     <input
@@ -389,21 +361,11 @@ input:focus {
 
         </form>
 
-        <div class="register-link">
-            Don't have an account?
-
-            <a href="register.php">
-                Create Account
-            </a>
-        </div>
-
     </div>
 
     <div class="footer">
         © <?= date('Y') ?> Binangonan Catholic College
-
         <br>
-
         Subject Checklist and Grade Monitor
     </div>
 
